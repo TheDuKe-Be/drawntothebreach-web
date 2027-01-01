@@ -1,0 +1,44 @@
+---
+import { YOUTUBE_URL } from '../consts';
+
+interface Props {
+  videoId: string;
+  title: string;
+  cover?: string;
+}
+
+const { videoId, title, cover } = Astro.props;
+const watchUrl = new URL('https://www.youtube.com/watch');
+watchUrl.searchParams.set('v', videoId);
+const embedUrl = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1';
+---
+<div class="episode-video">
+  <div class="player-frame">
+    <a class="player-poster" href={watchUrl} data-episode-player={embedUrl} data-video-title={title}>
+      {cover && <img src={cover} alt="" width="1280" height="720" fetchpriority="high" />}
+      <span class="button player-play">Play episode</span>
+    </a>
+  </div>
+  <div class="episode-actions">
+    <a href={watchUrl}>Like on YouTube <span class="arrow" aria-hidden="true"></span></a>
+    <a href={YOUTUBE_URL + '?sub_confirmation=1'}>Subscribe on YouTube <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-episode-player]').forEach((poster) => {
+    poster.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = poster.dataset.episodePlayer!;
+      iframe.title = poster.dataset.videoTitle!;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      event.preventDefault();
+      poster.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>

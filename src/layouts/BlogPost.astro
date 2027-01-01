@@ -3,11 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Site from './Site.astro';
 import StructuredData from '../components/StructuredData.astro';
+import YouTubeEpisode from '../components/YouTubeEpisode.astro';
 import { SERIES, SITE_TITLE } from '../consts';
+import { youtubeVideoId } from '../lib/youtube';
 
 type Props = CollectionEntry<'blog'>['data'];
 const { title, seoTitle, description, pubDate, updatedDate, series, cover, coverAlt, video, sources } = Astro.props;
 const section = SERIES[series];
+const videoId = video ? youtubeVideoId(video) : null;
 const homepage = new URL('/', Astro.site).href;
 const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
 const publisher = {
@@ -58,13 +61,13 @@ const metadata = {
       <p class="article-byline">By {SITE_TITLE} <span aria-hidden="true">·</span> <FormattedDate date={pubDate} />
         {updatedDate && <span> · Updated <FormattedDate date={updatedDate} /></span>}
       </p>
-      {video && <a class="button" href={video}>Watch the episode on YouTube <span class="arrow" aria-hidden="true"></span></a>}
+      {video && !videoId && <a class="button" href={video}>Watch the episode <span class="arrow" aria-hidden="true"></span></a>}
     </header>
-    {cover && <img class="article-cover" src={cover} alt={coverAlt} width="1280" height="720" fetchpriority="high" />}
+    {videoId ? <YouTubeEpisode videoId={videoId} title={title} cover={cover} /> : cover && <img class="article-cover" src={cover} alt={coverAlt} width="1280" height="720" fetchpriority="high" />}
     <div class="prose">
       <slot />
       <section class="sources" aria-labelledby="sources-heading">
-        <h2 id="sources-heading">Sources</h2>
+        <h2 id="sources-heading">{series === 'explainer' ? 'Further reading' : 'Sources'}</h2>
         <ul>{sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
       </section>
     </div>

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ArticleList from '../components/ArticleList.astro';
 import StructuredData from '../components/StructuredData.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, YOUTUBE_URL } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, SOCIALS } from '../consts';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const featured = posts.find((post) => post.data.series === 'episode');
@@ -27,7 +27,7 @@ const siteMetadata = {
       url: homepage,
       name: SITE_TITLE,
       logo: new URL('/images/masthead.webp', homepage).href,
-      sameAs: [YOUTUBE_URL],
+      sameAs: SOCIALS.map(({ url }) => url),
     },
   ],
 };

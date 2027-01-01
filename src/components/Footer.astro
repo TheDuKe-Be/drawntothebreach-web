@@ -1,14 +1,22 @@
 ---
-import { SITE_TITLE, YOUTUBE_URL } from '../consts';
+import { SITE_TITLE, SOCIALS } from '../consts';
 ---
 <footer class="site-footer">
   <div class="shell footer-inner">
     <span>{SITE_TITLE}</span>
-    <nav aria-label="Footer navigation">
-      <a href="/blog/">All articles</a>
-      <a href="/about/">About</a>
-      <a href={YOUTUBE_URL}>YouTube</a>
-      <a href="/rss.xml">RSS</a>
-    </nav>
+    <div class="footer-links">
+      <nav aria-label="Footer navigation">
+        <a href="/blog/">All articles</a>
+        <a href="/about/">About</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+      <nav class="social-links" aria-label="Follow Drawn to the Breach">
+        {SOCIALS.map(({ icon, label, url }) => (
+          <a href={url} aria-label={label} title={label}>
+            <span class="social-icon" style={`--social-icon: url(/social/${icon}.svg)`} aria-hidden="true"></span>
+          </a>
+        ))}
+      </nav>
+    </div>
   </div>
 </footer>

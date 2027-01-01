@@ -142,3 +142,25 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.027em; }
   transform-origin: right center;
   transform: rotate(-45deg);
 }
+
+.breadcrumbs {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+}
+.article-byline {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.article-row.with-cover {
+  display: grid;
+  grid-template-columns: clamp(5rem, 18vw, 11rem) minmax(0, 1fr) auto;
+  gap: clamp(.65rem, 2.4vw, 1.5rem);
+}
+.article-thumb {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}

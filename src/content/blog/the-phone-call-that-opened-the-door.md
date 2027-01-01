@@ -1,5 +1,6 @@
 ---
 title: The phone call that opened the door
+seoTitle: How Fake IT Support Got Access to Salesforce Data
 description: A fictional sales rep gets an unexpected call. The story follows a real 2025 campaign in which fake IT support persuaded employees to grant access to Salesforce data.
 pubDate: 2027-01-02
 series: episode

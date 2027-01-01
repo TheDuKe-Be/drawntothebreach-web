@@ -2,13 +2,39 @@
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ArticleList from '../components/ArticleList.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import StructuredData from '../components/StructuredData.astro';
+import { SITE_DESCRIPTION, SITE_TITLE, YOUTUBE_URL } from '../consts';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const featured = posts.find((post) => post.data.series === 'episode');
+const homepage = new URL('/', Astro.site).href;
+const organizationId = new URL('#organization', homepage).href;
+const siteMetadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': new URL('#website', homepage).href,
+      url: homepage,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en',
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      url: homepage,
+      name: SITE_TITLE,
+      logo: new URL('/images/masthead.webp', homepage).href,
+      sameAs: [YOUTUBE_URL],
+    },
+  ],
+};
 const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
 ---
 <Site title={SITE_TITLE} description={SITE_DESCRIPTION} image={featured?.data.cover} imageAlt={featured?.data.coverAlt}>
+  <StructuredData slot="head" data={siteMetadata} />
   <section class="shell hero">
     <div class="hero-copy">
       <h1>Real cybercrime.<br /><em>Illustrated.</em></h1>

@@ -2,17 +2,62 @@
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Site from './Site.astro';
-import { SERIES } from '../consts';
+import StructuredData from '../components/StructuredData.astro';
+import { SERIES, SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, series, cover, coverAlt, video, sources } = Astro.props;
+const { title, seoTitle, description, pubDate, updatedDate, series, cover, coverAlt, video, sources } = Astro.props;
+const section = SERIES[series];
+const homepage = new URL('/', Astro.site).href;
+const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
+const publisher = {
+  '@type': 'Organization',
+  '@id': new URL('#organization', homepage).href,
+  name: SITE_TITLE,
+  url: homepage,
+};
+const metadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': articleUrl + '#article',
+      mainEntityOfPage: articleUrl,
+      url: articleUrl,
+      headline: title,
+      description,
+      datePublished: pubDate.toISOString().slice(0, 10),
+      ...(updatedDate && { dateModified: updatedDate.toISOString().slice(0, 10) }),
+      ...(cover && { image: [new URL(cover, Astro.site).href] }),
+      inLanguage: 'en',
+      articleSection: section.title,
+      author: publisher,
+      publisher,
+      citation: sources.map(({ url }) => url),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: homepage },
+        { '@type': 'ListItem', position: 2, name: section.title, item: new URL(section.path, Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
+      ],
+    },
+  ],
+};
 ---
-<Site title={title} description={description} image={cover} imageAlt={coverAlt} article>
+<Site title={title} seoTitle={seoTitle} description={description} image={cover} imageAlt={coverAlt} published={pubDate} modified={updatedDate}>
+  <StructuredData slot="head" data={metadata} />
   <article class="shell article">
     <header class="article-head">
-      <p class="kicker"><a href={SERIES[series].path}>{SERIES[series].title}</a> <span aria-hidden="true">·</span> <FormattedDate date={pubDate} /></p>
+      <nav class="kicker breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href={section.path}>{section.title}</a>
+      </nav>
       <h1>{title}</h1>
       <p class="lede">{description}</p>
+      <p class="article-byline">By {SITE_TITLE} <span aria-hidden="true">·</span> <FormattedDate date={pubDate} />
+        {updatedDate && <span> · Updated <FormattedDate date={updatedDate} /></span>}
+      </p>
       {video && <a class="button" href={video}>Watch the episode on YouTube <span class="arrow" aria-hidden="true"></span></a>}
     </header>
     {cover && <img class="article-cover" src={cover} alt={coverAlt} width="1280" height="720" fetchpriority="high" />}

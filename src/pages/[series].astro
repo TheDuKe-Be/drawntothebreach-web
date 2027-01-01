@@ -24,7 +24,7 @@ const description = introductions[key];
 const posts = (await getCollection('blog', ({ data }) => data.series === key))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 ---
-<Site title={title} description={description}>
+<Site title={title} description={description} image={posts[0]?.data.cover} imageAlt={posts[0]?.data.coverAlt}>
   <div class="shell page-section">
     <h1>{title}</h1>
     <p class="lede">{description}</p>

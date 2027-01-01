@@ -23,3 +23,9 @@ Open a pull request, check the Cloudflare preview and merge when approved. A mer
 npm audit --include=dev --audit-level=low
 npm run build
 ```
+
+## Search launch
+
+Verify the domain property in Google Search Console via DNS once the custom domain is live. Submit the production sitemap at `https://drawntothebreach.com/sitemap-index.xml`, then use URL Inspection for the homepage and the first article in each series. Link to the corresponding article from each published YouTube description.
+
+Each article supplies its own title, description, cover and publication date. Set `seoTitle` only when a concise search title adds context. Set `updatedDate` after a substantive revision. The site generates canonical URLs, social share metadata and structured data from those fields. Cloudflare branch previews use noindex, and `public/_headers` applies noindex only to the production workers.dev fallback.

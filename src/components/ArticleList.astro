@@ -12,7 +12,8 @@ const { posts } = Astro.props;
 <ul class="article-list">
   {posts.map(({ id, data }) => (
     <li>
-      <a class="article-row" href={`/blog/${id}/`}>
+      <a class:list={["article-row", { "with-cover": data.cover }]} href={`/blog/${id}/`}>
+        {data.cover && <img class="article-thumb" src={data.cover} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
         <span class="article-summary">
           <span class="kicker">{SERIES[data.series].title} <span aria-hidden="true">·</span> <FormattedDate date={data.pubDate} /></span>
           <strong>{data.title}</strong>

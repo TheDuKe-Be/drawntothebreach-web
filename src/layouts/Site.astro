@@ -8,12 +8,18 @@ interface Props {
   description: string;
   image?: string;
   imageAlt?: string;
-  article?: boolean;
+  seoTitle?: string;
+  published?: Date;
+  modified?: Date;
+  noindex?: boolean;
 }
 ---
 <!doctype html>
 <html lang="en">
-  <head><BaseHead {...Astro.props} /></head>
+  <head>
+    <BaseHead {...Astro.props} />
+    <slot name="head" />
+  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />

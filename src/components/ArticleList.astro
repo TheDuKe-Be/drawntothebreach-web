@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { SERIES } from '../consts';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+<ul class="article-list">
+  {posts.map(({ id, data }) => (
+    <li>
+      <a class="article-row" href={`/blog/${id}/`}>
+        <span class="article-summary">
+          <span class="kicker">{SERIES[data.series].title} <span aria-hidden="true">·</span> <FormattedDate date={data.pubDate} /></span>
+          <strong>{data.title}</strong>
+          <span class="muted">{data.description}</span>
+        </span>
+        <span class="arrow row-arrow" aria-hidden="true"></span>
+      </a>
+    </li>
+  ))}
+</ul>

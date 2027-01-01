@@ -1,63 +1,25 @@
-# Astro Starter Kit: Blog
+# Drawn to the Breach
+
+Static Astro site deployed from GitHub with Cloudflare Workers Static Assets.
+
+## Run locally
+
+Use Node.js 24 LTS.
 
 ```sh
-npm create astro@latest -- --template blog
+npm ci --include=dev
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Publish an article
 
-Features:
+Add one Markdown file to `src/content/blog/`. Its filename becomes the article slug. Include a title, description, publication date, series and at least one source. Use `episode`, `explainer` or `weekly` for the series. The episode article is a working example.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+Save a cover in `public/images/` and include its path and alt text. An illustration from the same episode can serve as its cover. Use a new illustration for a roundup unless an existing image is directly relevant to the story. Add a YouTube URL when the video is available.
 
-## 🚀 Project Structure
+Open a pull request, check the Cloudflare preview and merge when approved. A merge to `main` deploys the site. Keep unpublished material out of public branches and preview URLs.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+npm audit --include=dev --audit-level=low
+npm run build
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).

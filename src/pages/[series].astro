@@ -30,9 +30,6 @@ const posts = (await getCollection('blog', ({ data }) => data.series === key))
   <div class="shell page-section">
     <h1>{title}</h1>
     <p class="lede">{description}</p>
-    {key === 'explainer' && (
-      <p class="series-reading">Curious about passkeys? <a href="https://fidoalliance.org/passkeys/">Read how they work at the FIDO Alliance</a>.</p>
-    )}
     {posts.length > 0 ? <ArticleList posts={posts} /> : (
       <div class="empty-state">
         <p>{key === 'weekly' ? 'The first roundup is on its way.' : 'The first release is on its way.'}</p>

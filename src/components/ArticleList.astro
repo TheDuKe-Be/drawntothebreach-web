@@ -13,7 +13,7 @@ const { posts } = Astro.props;
 <ul class="article-list">
   {posts.map(({ id, data }) => (
     <li>
-      <a class:list={["article-row", { "with-cover": data.cover }]} href={data.releaseAt ? undefined : "/blog/" + id + "/"} data-release-link={data.releaseAt ? id : undefined} aria-disabled={data.releaseAt ? "true" : undefined}>
+      <a class:list={["article-row", { "with-cover": data.cover }]} href={data.releaseAt && !import.meta.env.DEV ? undefined : "/blog/" + id + "/"} data-release-link={data.releaseAt ? id : undefined} aria-disabled={data.releaseAt && !import.meta.env.DEV ? "true" : undefined}>
         {data.cover && <img class="article-thumb" src={data.cover} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
         <span class="article-summary">
           <span class="kicker">

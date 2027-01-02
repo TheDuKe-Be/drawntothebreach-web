@@ -40,11 +40,11 @@ const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
     <div class="hero-copy">
       <h1>Real cybercrime.<br /><em>Illustrated.</em></h1>
       <p>One unexpected call. One rushed decision. Illustrated accounts of real cybercrime and what you can do when the same thing happens to you.</p>
-      {featured?.data.releaseAt && <a class="button" href="/episodes/" data-upcoming-release={featured.id}>Browse episodes <span class="arrow" aria-hidden="true"></span></a>}
-      {featured && <a class="button" href={featured.data.releaseAt ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} hidden={Boolean(featured.data.releaseAt)}>Explore the latest episode <span class="arrow" aria-hidden="true"></span></a>}
+      {featured?.data.releaseAt && !import.meta.env.DEV && <a class="button" href="/episodes/" data-upcoming-release={featured.id}>Browse episodes <span class="arrow" aria-hidden="true"></span></a>}
+      {featured && <a class="button" href={featured.data.releaseAt && !import.meta.env.DEV ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} hidden={Boolean(featured.data.releaseAt && !import.meta.env.DEV)}>Explore the latest episode <span class="arrow" aria-hidden="true"></span></a>}
     </div>
     {featured && (
-      <a class="hero-feature" href={featured.data.releaseAt ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} aria-disabled={featured.data.releaseAt ? "true" : undefined}>
+      <a class="hero-feature" href={featured.data.releaseAt && !import.meta.env.DEV ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} aria-disabled={featured.data.releaseAt && !import.meta.env.DEV ? "true" : undefined}>
         {featured.data.cover && <img src={featured.data.cover} alt={featured.data.coverAlt} width="1280" height="720" fetchpriority="high" />}
         <div class="hero-caption">
           <span>

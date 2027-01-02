@@ -37,7 +37,7 @@ const metadata = {
       articleSection: section.title,
       author: publisher,
       publisher,
-      citation: sources.map(({ url }) => url),
+      ...(sources.length && { citation: sources.map(({ url }) => url) }),
     },
     {
       '@type': 'BreadcrumbList',
@@ -67,10 +67,10 @@ const metadata = {
     {videoId ? <YouTubeEpisode videoId={videoId} title={title} cover={cover} /> : cover && <img class="article-cover" src={cover} alt={coverAlt} width="1280" height="720" fetchpriority="high" />}
     <div class="prose">
       <slot />
-      <section class="sources" aria-labelledby="sources-heading">
+      {sources.length > 0 && <section class="sources" aria-labelledby="sources-heading">
         <h2 id="sources-heading">{series === 'explainer' ? 'Further reading' : 'Sources'}</h2>
         <ul>{sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
-      </section>
+      </section>}
     </div>
   </article>
 </Site>

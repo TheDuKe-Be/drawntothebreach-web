@@ -229,4 +229,3 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.027em; }
 [aria-disabled="true"].hero-feature:hover { border-color: var(--line); }
 [aria-disabled="true"] .row-arrow { visibility: hidden; }
 .release-time { display: block; margin-top: .35rem; color: var(--accent); font-size: .92rem; }
-.series-reading { margin-top: .75rem; }

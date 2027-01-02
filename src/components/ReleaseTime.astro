@@ -1,0 +1,17 @@
+---
+interface Props {
+  at: string;
+}
+
+const { at } = Astro.props;
+const format = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Brussels',
+  day: 'numeric',
+  month: 'long',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZoneName: 'short',
+  hourCycle: 'h23',
+});
+---
+<time datetime={at}>Releases {format.format(new Date(at))}</time>

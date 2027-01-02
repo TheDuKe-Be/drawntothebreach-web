@@ -1,84 +1,76 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
+import Site from './Site.astro';
+import StructuredData from '../components/StructuredData.astro';
+import YouTubeEpisode from '../components/YouTubeEpisode.astro';
+import { SERIES, SITE_TITLE } from '../consts';
+import { youtubeVideoId } from '../lib/youtube';
 
 type Props = CollectionEntry<'blog'>['data'];
-
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, seoTitle, description, pubDate, updatedDate, releaseAt, series, cover, coverAlt, video, sources } = Astro.props;
+const section = SERIES[series];
+const published = releaseAt ? new Date(releaseAt) : pubDate;
+const videoId = video ? youtubeVideoId(video) : null;
+const homepage = new URL('/', Astro.site).href;
+const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
+const publisher = {
+  '@type': 'Organization',
+  '@id': new URL('#organization', homepage).href,
+  name: SITE_TITLE,
+  url: homepage,
+};
+const metadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': articleUrl + '#article',
+      mainEntityOfPage: articleUrl,
+      url: articleUrl,
+      headline: title,
+      description,
+      datePublished: releaseAt ?? pubDate.toISOString().slice(0, 10),
+      ...(updatedDate && { dateModified: updatedDate.toISOString().slice(0, 10) }),
+      ...(cover && { image: [new URL(cover, Astro.site).href] }),
+      inLanguage: 'en',
+      articleSection: section.title,
+      author: publisher,
+      publisher,
+      ...(sources.length && { citation: sources.map(({ url }) => url) }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: homepage },
+        { '@type': 'ListItem', position: 2, name: section.title, item: new URL(section.path, Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
+      ],
+    },
+  ],
+};
 ---
-
-<html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
-
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Site title={title} seoTitle={seoTitle} description={description} image={cover} imageAlt={coverAlt} published={published} modified={updatedDate}>
+  <StructuredData slot="head" data={metadata} />
+  <article class="shell article">
+    <header class="article-head">
+      <nav class="kicker breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href={section.path}>{section.title}</a>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="article-byline">By {SITE_TITLE} <span aria-hidden="true">·</span> <FormattedDate date={published} />
+        {updatedDate && <span> · Updated <FormattedDate date={updatedDate} /></span>}
+      </p>
+      {video && !videoId && <a class="button" href={video}>Watch the episode <span class="arrow" aria-hidden="true"></span></a>}
+    </header>
+    {videoId ? <YouTubeEpisode videoId={videoId} title={title} cover={cover} /> : cover && <img class="article-cover" src={cover} alt={coverAlt} width="1280" height="720" fetchpriority="high" />}
+    <div class="prose">
+      <slot />
+      {sources.length > 0 && <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">{series === 'explainer' ? 'Further reading' : 'Sources'}</h2>
+        <ul>{sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
+      </section>}
+    </div>
+  </article>
+</Site>

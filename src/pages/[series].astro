@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { SERIES } from '../consts';
+
+const introductions = {
+  episode: 'Illustrated accounts of real cybercrime, with original sources and practical takeaways.',
+  explainer: 'But Why? is our illustrated series about the security questions you run into at work and at home. Each episode starts with an everyday frustration and explains what’s going on in plain English.',
+  special: 'Illustrated coverage of cybersecurity stories as they develop.',
+  weekly: 'A short roundup of cybersecurity stories, why they matter and what you can do about them.',
+};
+
+export function getStaticPaths() {
+  return [
+    { params: { series: 'episodes' }, props: { key: 'episode' as const } },
+    { params: { series: 'but-why' }, props: { key: 'explainer' as const } },
+    { params: { series: 'specials' }, props: { key: 'special' as const } },
+    { params: { series: 'this-week-in-cyber' }, props: { key: 'weekly' as const } },
+  ];
+}
+
+const { key } = Astro.props;
+const { title } = SERIES[key];
+const description = introductions[key];
+const posts = (await getCollection('blog', ({ data }) => data.series === key))
+  .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+---
+<Site title={title} description={description} image={posts[0]?.data.cover} imageAlt={posts[0]?.data.coverAlt}>
+  <div class="shell page-section">
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    {posts.length > 0 ? <ArticleList posts={posts} /> : (
+      <div class="empty-state">
+        <p>{key === 'weekly' ? 'The first roundup is on its way.' : 'The first release is on its way.'}</p>
+        <a href="/rss.xml">Follow the RSS feed <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    )}
+  </div>
+</Site>

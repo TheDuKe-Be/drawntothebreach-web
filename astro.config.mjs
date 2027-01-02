@@ -7,7 +7,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://drawntothebreach.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap({ filter: (page) => !/\/(?:404(?:\.html|\/)?|release-plan\.json)$/.test(page) })],
 	fonts: [
 		{
 			provider: fontProviders.local(),

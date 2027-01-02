@@ -1,0 +1,3 @@
+# The custom domain is the only indexable production host.
+https://drawntothebreach-web.round-hill-ea56.workers.dev/*
+  X-Robots-Tag: noindex

@@ -38,4 +38,4 @@ Set the article's publication date and release time to match YouTube Studio. For
 
 Cloudflare checks the release time when a page is requested. Before release, the overview displays the teaser and date, and direct article links return 404. The article, overview links, RSS and sitemap become available at the same time. A merge can happen ahead of the release. After a schedule change in YouTube Studio, update the article time and redeploy.
 
-Use `npm run build` followed by `npx wrangler dev` to test the release rules locally. Cloudflare branch previews use the same release rules. The delay controls public website access. Treat embargoed media and source material as private because repository history and old preview deployments have their own visibility.
+Use `npm run build` followed by `npm run preview` to test the release rules locally. Cloudflare branch previews use the same release rules. The delay controls public website access. Treat embargoed media and source material as private because repository history and old preview deployments have their own visibility.

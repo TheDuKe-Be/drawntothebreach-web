@@ -8,8 +8,9 @@ import { SERIES, SITE_TITLE } from '../consts';
 import { youtubeVideoId } from '../lib/youtube';
 
 type Props = CollectionEntry<'blog'>['data'];
-const { title, seoTitle, description, pubDate, updatedDate, series, cover, coverAlt, video, sources } = Astro.props;
+const { title, seoTitle, description, pubDate, updatedDate, releaseAt, series, cover, coverAlt, video, sources } = Astro.props;
 const section = SERIES[series];
+const published = releaseAt ? new Date(releaseAt) : pubDate;
 const videoId = video ? youtubeVideoId(video) : null;
 const homepage = new URL('/', Astro.site).href;
 const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -29,7 +30,7 @@ const metadata = {
       url: articleUrl,
       headline: title,
       description,
-      datePublished: pubDate.toISOString().slice(0, 10),
+      datePublished: releaseAt ?? pubDate.toISOString().slice(0, 10),
       ...(updatedDate && { dateModified: updatedDate.toISOString().slice(0, 10) }),
       ...(cover && { image: [new URL(cover, Astro.site).href] }),
       inLanguage: 'en',
@@ -49,7 +50,7 @@ const metadata = {
   ],
 };
 ---
-<Site title={title} seoTitle={seoTitle} description={description} image={cover} imageAlt={coverAlt} published={pubDate} modified={updatedDate}>
+<Site title={title} seoTitle={seoTitle} description={description} image={cover} imageAlt={coverAlt} published={published} modified={updatedDate}>
   <StructuredData slot="head" data={metadata} />
   <article class="shell article">
     <header class="article-head">
@@ -58,7 +59,7 @@ const metadata = {
       </nav>
       <h1>{title}</h1>
       <p class="lede">{description}</p>
-      <p class="article-byline">By {SITE_TITLE} <span aria-hidden="true">·</span> <FormattedDate date={pubDate} />
+      <p class="article-byline">By {SITE_TITLE} <span aria-hidden="true">·</span> <FormattedDate date={published} />
         {updatedDate && <span> · Updated <FormattedDate date={updatedDate} /></span>}
       </p>
       {video && !videoId && <a class="button" href={video}>Watch the episode <span class="arrow" aria-hidden="true"></span></a>}

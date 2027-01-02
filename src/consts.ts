@@ -5,6 +5,7 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@drawntothebreach';
 export const SERIES = {
   episode: { title: 'Episodes', path: '/episodes/' },
   explainer: { title: 'But Why?', path: '/but-why/' },
+  special: { title: 'Specials', path: '/specials/' },
   weekly: { title: 'This Week in Cyber', path: '/this-week-in-cyber/' },
 } as const;
 

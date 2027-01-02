@@ -7,6 +7,7 @@ import { SERIES } from '../consts';
 const introductions = {
   episode: 'Illustrated accounts of real cybercrime, with original sources and practical takeaways.',
   explainer: 'But Why? is our illustrated series about the security questions you run into at work and at home. Each episode starts with an everyday frustration and explains what’s going on in plain English.',
+  special: 'Illustrated coverage of cybersecurity stories as they develop.',
   weekly: 'A short roundup of cybersecurity stories, why they matter and what you can do about them.',
 };
 
@@ -14,6 +15,7 @@ export function getStaticPaths() {
   return [
     { params: { series: 'episodes' }, props: { key: 'episode' as const } },
     { params: { series: 'but-why' }, props: { key: 'explainer' as const } },
+    { params: { series: 'specials' }, props: { key: 'special' as const } },
     { params: { series: 'this-week-in-cyber' }, props: { key: 'weekly' as const } },
   ];
 }
@@ -28,9 +30,12 @@ const posts = (await getCollection('blog', ({ data }) => data.series === key))
   <div class="shell page-section">
     <h1>{title}</h1>
     <p class="lede">{description}</p>
+    {key === 'explainer' && (
+      <p class="series-reading">Curious about passkeys? <a href="https://fidoalliance.org/passkeys/">Read how they work at the FIDO Alliance</a>.</p>
+    )}
     {posts.length > 0 ? <ArticleList posts={posts} /> : (
       <div class="empty-state">
-        <p>{key === 'weekly' ? 'The first roundup is on its way.' : 'The first explainer is on its way.'}</p>
+        <p>{key === 'weekly' ? 'The first roundup is on its way.' : 'The first release is on its way.'}</p>
         <a href="/rss.xml">Follow the RSS feed <span class="arrow" aria-hidden="true"></span></a>
       </div>
     )}

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import ReleaseTime from './ReleaseTime.astro';
 import { SERIES } from '../consts';
 
 interface Props {
@@ -12,12 +13,18 @@ const { posts } = Astro.props;
 <ul class="article-list">
   {posts.map(({ id, data }) => (
     <li>
-      <a class:list={["article-row", { "with-cover": data.cover }]} href={`/blog/${id}/`}>
+      <a class:list={["article-row", { "with-cover": data.cover }]} href={data.releaseAt ? undefined : "/blog/" + id + "/"} data-release-link={data.releaseAt ? id : undefined} aria-disabled={data.releaseAt ? "true" : undefined}>
         {data.cover && <img class="article-thumb" src={data.cover} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
         <span class="article-summary">
-          <span class="kicker">{SERIES[data.series].title} <span aria-hidden="true">·</span> <FormattedDate date={data.pubDate} /></span>
+          <span class="kicker">
+            {SERIES[data.series].title}
+            <span data-released-only={data.releaseAt ? id : undefined} hidden={Boolean(data.releaseAt)}>
+              <span aria-hidden="true">·</span> <FormattedDate date={data.pubDate} />
+            </span>
+          </span>
           <strong>{data.title}</strong>
           <span class="muted">{data.description}</span>
+          {data.releaseAt && <span class="release-time" data-upcoming-release={id}><ReleaseTime at={data.releaseAt} /></span>}
         </span>
         <span class="arrow row-arrow" aria-hidden="true"></span>
       </a>

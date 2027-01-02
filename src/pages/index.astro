@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ArticleList from '../components/ArticleList.astro';
 import StructuredData from '../components/StructuredData.astro';
+import ReleaseTime from '../components/ReleaseTime.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, SOCIALS } from '../consts';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
@@ -39,14 +40,16 @@ const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
     <div class="hero-copy">
       <h1>Real cybercrime.<br /><em>Illustrated.</em></h1>
       <p>One unexpected call. One rushed decision. Illustrated accounts of real cybercrime and what you can do when the same thing happens to you.</p>
-      {featured && <a class="button" href={`/blog/${featured.id}/`}>Explore the latest episode <span class="arrow" aria-hidden="true"></span></a>}
+      {featured?.data.releaseAt && <a class="button" href="/episodes/" data-upcoming-release={featured.id}>Browse episodes <span class="arrow" aria-hidden="true"></span></a>}
+      {featured && <a class="button" href={featured.data.releaseAt ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} hidden={Boolean(featured.data.releaseAt)}>Explore the latest episode <span class="arrow" aria-hidden="true"></span></a>}
     </div>
     {featured && (
-      <a class="hero-feature" href={`/blog/${featured.id}/`}>
+      <a class="hero-feature" href={featured.data.releaseAt ? undefined : "/blog/" + featured.id + "/"} data-release-link={featured.data.releaseAt ? featured.id : undefined} aria-disabled={featured.data.releaseAt ? "true" : undefined}>
         {featured.data.cover && <img src={featured.data.cover} alt={featured.data.coverAlt} width="1280" height="720" fetchpriority="high" />}
         <div class="hero-caption">
           <span>
             <span class="kicker">Featured episode</span>
+            {featured.data.releaseAt && <span class="release-time" data-upcoming-release={featured.id}><ReleaseTime at={featured.data.releaseAt} /></span>}
             <strong>{featured.data.title}</strong>
           </span>
           <span class="arrow row-arrow" aria-hidden="true"></span>
@@ -61,5 +64,5 @@ const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
       <a href="/this-week-in-cyber/"><h2>This Week in Cyber <span class="arrow" aria-hidden="true"></span></h2><p>A short weekly read on what happened, why it matters and what to do.</p></a>
     </div>
   </section>
-  {recent.length > 0 && <section class="shell page-section"><h2>Recently published</h2><ArticleList posts={recent} /></section>}
+  {recent.length > 0 && <section class="shell page-section"><h2>Latest updates</h2><ArticleList posts={recent} /></section>}
 </Site>

@@ -31,3 +31,11 @@ Verify the domain property in Google Search Console via DNS once the custom doma
 Each article supplies its own title, description, cover and publication date. Set `seoTitle` only when a concise search title adds context. Set `updatedDate` after a substantive revision. The site generates canonical URLs, social share metadata and structured data from those fields. Cloudflare branch previews use noindex, and `public/_headers` applies noindex only to the production workers.dev fallback.
 
 Social icons from [Font Awesome Free 7.3.1](https://fontawesome.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original brand icon paths are used unchanged.
+
+## Schedule a video release
+
+Set the article's publication date and release time to match YouTube Studio. For example, 18:00 in Belgium on 2 January 2027 is `2027-01-02T18:00:00+01:00`. Use the correct offset for the season. Put the public teaser in the description field and add the cover there. Leave the video field empty until the full article and YouTube watch link are ready. The entry stays locked if the video field is missing, even after the proposed time.
+
+Cloudflare checks the release time when a page is requested. Before release, the overview displays the teaser and date, and direct article links return 404. The article, overview links, RSS and sitemap become available at the same time. A merge can happen ahead of the release. After a schedule change in YouTube Studio, update the article time and redeploy.
+
+Use `npm run build` followed by `npx wrangler dev` to test the release rules locally. Cloudflare branch previews use the same release rules. The delay controls public website access. Treat embargoed media and source material as private because repository history and old preview deployments have their own visibility.
